@@ -7,31 +7,39 @@
     <style>
         body { font-family: sans-serif; background: #f4f4f4; display: flex; justify-content: center; padding: 20px; }
         .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
-        img { width: 150px; margin-bottom: 20px; }
         input { width: 100%; padding: 15px; border: 2px solid #ed1c24; border-radius: 8px; font-size: 18px; box-sizing: border-box; outline: none; }
-        #result { display: none; margin-top: 25px; padding: 20px; border: 2px dashed #ed1c24; border-radius: 10px; background: #fff5f5; }
-        .btn { display: block; background: #ed1c24; color: white; padding: 12px; text-decoration: none; border-radius: 6px; margin-top: 15px; font-weight: bold; }
+        #result { display: none; margin-top: 25px; padding: 20px; border: 2px dashed #ed1c24; border-radius: 10px; background: #fff5f5; text-align: left; }
+        .btn { display: block; background: #ed1c24; color: white; padding: 12px; text-decoration: none; border-radius: 6px; margin-top: 15px; font-weight: bold; text-align: center; }
+        .comment { font-size: 12px; color: #555; margin-top: 10px; }
     </style>
 </head>
 <body>
     <div class="card">
         <h2>Apeyron Electric</h2>
-        <p>Введите артикул (Arlight, Feron и др.)</p>
-        <input type="text" id="search" placeholder="039737..." autofocus>
+        <p>Введите артикул конкурента (Arlight, Feron и др.)</p>
+        <input type="text" id="search" placeholder="023847, 25443, 039737..." autofocus>
         
         <div id="result">
-            <p>Нашли аналог Apeyron:</p>
+            <p><strong>Мы нашли аналог Apeyron:</strong></p>
             <h3 id="artName"></h3>
+            <p id="artComment" class="comment"></p>
             <a href="#" id="artLink" class="btn" target="_blank">Открыть товар</a>
         </div>
     </div>
 
     <script>
-        // БАЗА ДАННЫХ: Добавляй сюда новые строки по образцу
+        // БАЗА ДАННЫХ: Теперь с реальными маппингами
         const db = {
-            "039737": { art: "Арт. 01-11 COB 5V", url: "https://apeyronled.ru" },
-            "041701": { art: "Арт. 01-12 COB 5V", url: "https://apeyronled.ru" },
-            "25441": { art: "Арт. Светильник 05-10", url: "https://apeyronled.ru" }
+            // Arlight RT-5000: Замена на Apeyron Standart 2835 12V
+            "023847": { art: "Apeyron Standart 2835 12V", url: "https://apeyronled.ru", comment: "Классическая замена 12V 4.8W. Всегда в наличии." },
+            "023821": { art: "Apeyron Pro 2835 24V", url: "https://apeyronled.ru", comment: "Мощный аналог 24V 14.4W. Требует БП на 24V." },
+            
+            // Feron / General
+            "25443": { art: "Apeyron Standart 5050 12V", url: "https://apeyronled.ru", comment: "Аналог популярной ленты Feron/General на ярких диодах 5050." },
+
+            // Специальные случаи (COB)
+            "039737": { art: "Apeyron Pro 2835 (высокая плотность)", url: "https://apeyronled.ru", comment: "Прямых аналогов COB 5V нет. Рекомендуем серию Pro SMD 2835 (24V) для равномерного свечения." },
+            "041701": { art: "Apeyron Pro 2835 (высокая плотность)", url: "https://apeyronled.ru", comment: "Прямых аналогов COB 5V нет. Рекомендуем серию Pro SMD 2835 (24V) для равномерного свечения." }
         };
 
         document.getElementById('search').addEventListener('input', function() {
@@ -41,6 +49,7 @@
             if (found) {
                 document.getElementById('artName').innerText = found.art;
                 document.getElementById('artLink').href = found.url;
+                document.getElementById('artComment').innerText = found.comment;
                 resDiv.style.display = 'block';
             } else {
                 resDiv.style.display = 'none';
