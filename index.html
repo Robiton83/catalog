@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apeyron Electric - Подбор аналогов</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        img { width: 150px; margin-bottom: 20px; }
+        input { width: 100%; padding: 15px; border: 2px solid #ed1c24; border-radius: 8px; font-size: 18px; box-sizing: border-box; outline: none; }
+        #result { display: none; margin-top: 25px; padding: 20px; border: 2px dashed #ed1c24; border-radius: 10px; background: #fff5f5; }
+        .btn { display: block; background: #ed1c24; color: white; padding: 12px; text-decoration: none; border-radius: 6px; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Apeyron Electric</h2>
+        <p>Введите артикул (Arlight, Feron и др.)</p>
+        <input type="text" id="search" placeholder="039737..." autofocus>
+        
+        <div id="result">
+            <p>Нашли аналог Apeyron:</p>
+            <h3 id="artName"></h3>
+            <a href="#" id="artLink" class="btn" target="_blank">Открыть товар</a>
+        </div>
+    </div>
+
+    <script>
+        // БАЗА ДАННЫХ: Добавляй сюда новые строки по образцу
+        const db = {
+            "039737": { art: "Арт. 01-11 COB 5V", url: "https://apeyronled.ru" },
+            "041701": { art: "Арт. 01-12 COB 5V", url: "https://apeyronled.ru" },
+            "25441": { art: "Арт. Светильник 05-10", url: "https://apeyronled.ru" }
+        };
+
+        document.getElementById('search').addEventListener('input', function() {
+            const val = this.value.trim();
+            const found = db[val];
+            const resDiv = document.getElementById('result');
+            if (found) {
+                document.getElementById('artName').innerText = found.art;
+                document.getElementById('artLink').href = found.url;
+                resDiv.style.display = 'block';
+            } else {
+                resDiv.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
